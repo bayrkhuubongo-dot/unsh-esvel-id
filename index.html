@@ -3,89 +3,175 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>УНШ ЭСВЭЛ ИД</title>
+<title>УНШ ЭСВЭЛ ИД — Neon Party</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+:root{
+ --bg:#090817;--card:#151329;--purple:#9b5cff;
+ --pink:#ff4fba;--blue:#35c9ff;--text:#f8f4ff;
+ --muted:#a49bbd;--border:#ffffff16;
+}
 *{box-sizing:border-box}
 body{
- margin:0;padding:22px 15px;min-height:100vh;
- font-family:Arial,sans-serif;color:#29213c;
- background:linear-gradient(140deg,#fff0e9,#f4eaff,#e8f3ff);
+ margin:0;padding:20px 15px;min-height:100vh;
+ font-family:Arial,sans-serif;color:var(--text);
+ background:
+ radial-gradient(ellipse at 10% 5%,#6426a544,transparent 35%),
+ radial-gradient(ellipse at 90% 30%,#e52d9b25,transparent 35%),
+ radial-gradient(ellipse at 50% 100%,#1559a833,transparent 40%),
+ var(--bg);
+ overflow-x:hidden;
 }
-.container{max-width:480px;margin:auto}
-header{text-align:center;padding:25px 0}
-.logo{font-size:13px;font-weight:bold;letter-spacing:4px;color:#9271c9}
-h1{font-size:38px;margin:12px 0;color:#302344}
-h1 span{color:#a36be7}
-.subtitle{color:#81778f;font-size:14px}
+body:before,body:after{
+ content:"";position:fixed;width:220px;height:220px;
+ border-radius:50%;filter:blur(90px);opacity:.22;
+ pointer-events:none;z-index:-1;
+ animation:float 9s ease-in-out infinite alternate;
+}
+body:before{background:#a13cff;top:10%;left:-100px}
+body:after{background:#ff36b5;right:-100px;bottom:5%;animation-delay:2s}
+@keyframes float{to{transform:translate(50px,35px) scale(1.2)}}
+.container{max-width:490px;margin:auto}
+header{text-align:center;padding:28px 0 24px}
+.logo{
+ font-size:12px;font-weight:bold;letter-spacing:5px;
+ color:var(--blue);text-shadow:0 0 15px #35c9ff88
+}
+h1{
+ font-size:clamp(32px,9vw,43px);margin:14px 0;
+ font-weight:1000;letter-spacing:-1px;
+ text-shadow:0 0 25px #a855f766
+}
+h1 span{
+ background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue));
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.subtitle{color:var(--muted);font-size:13px;letter-spacing:1px}
 .card{
- background:#fff;border-radius:24px;padding:24px;
- box-shadow:0 12px 35px #50336d12;
- margin-bottom:16px;
- animation:appear .35s ease;
+ background:linear-gradient(145deg,#1b1932ee,#111020f5);
+ border:1px solid var(--border);border-radius:23px;
+ padding:23px;margin-bottom:16px;
+ box-shadow:0 12px 40px #0005,0 0 22px #9b5cff0c;
+ animation:appear .4s ease;
 }
 @keyframes appear{
- from{opacity:0;transform:translateY(12px)}
+ from{opacity:0;transform:translateY(14px)}
  to{opacity:1;transform:translateY(0)}
 }
-h2{font-size:21px;margin:0 0 15px}
+h2{font-size:19px;margin:0 0 16px}
 input{
- width:100%;padding:15px;border:1.5px solid #e8def3;
- border-radius:13px;font-size:16px;outline:none;
- margin:7px 0;background:#fcfaff;color:#302344
+ width:100%;padding:15px;margin:7px 0;
+ border:1px solid #ffffff20;border-radius:13px;
+ font-size:15px;outline:none;
+ background:#0d0b1b;color:white;
+ transition:.2s;
 }
-input:focus{border-color:#a879e8}
+input:focus{border-color:var(--purple);box-shadow:0 0 15px #9b5cff33}
+input::placeholder{color:#827a99}
 button{
  border:0;border-radius:14px;padding:15px;
- font-size:15px;font-weight:bold;cursor:pointer;
- transition:.2s
+ font-size:14px;font-weight:800;cursor:pointer;
+ transition:transform .2s,filter .2s,box-shadow .2s;
 }
+button:hover{filter:brightness(1.13);transform:translateY(-2px)}
 button:active{transform:scale(.97)}
-.primary{background:#a16de0;color:white;width:100%;margin-top:10px}
-.secondary{background:#f1e9fc;color:#7549ad;width:100%;margin-top:10px}
-.orange{background:#ffb36c;color:#59330e}
-.green{background:#5bc6a0;color:#103e30}
-.hidden{display:none!important}
-.or{text-align:center;color:#aaa;margin:17px}
-.room-code{
- font-size:34px;font-weight:900;letter-spacing:7px;
- color:#8957c5;background:#f6efff;
- border-radius:15px;padding:17px;margin:15px 0
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.primary{
+ width:100%;margin-top:10px;color:white;
+ background:linear-gradient(100deg,#8b45ef,#d447c5);
+ box-shadow:0 0 22px #a34df044;
 }
-.players{display:flex;flex-wrap:wrap;gap:8px}
+.secondary{
+ width:100%;margin-top:10px;color:white;
+ background:linear-gradient(100deg,#176fbd,#347ce0);
+ box-shadow:0 0 18px #268dff33;
+}
+.hidden{display:none!important}
+.or{text-align:center;color:#817895;margin:17px}
+.room-code{
+ font-size:34px;font-weight:1000;letter-spacing:7px;
+ color:#fff;background:linear-gradient(100deg,#752ce7,#d13db5);
+ border:1px solid #ffffff25;border-radius:17px;
+ padding:17px;margin:15px 0;text-align:center;
+ text-shadow:0 0 15px #fff8;
+ box-shadow:0 0 25px #a34df044;
+}
+.players{display:flex;flex-wrap:wrap;gap:9px}
 .player-tag{
- background:#f3edfc;padding:10px 13px;border-radius:30px;
- font-size:14px;color:#65458b
+ background:#9b5cff18;border:1px solid #a879ff44;
+ padding:10px 13px;border-radius:30px;
+ font-size:13px;color:#e3d3ff;
 }
 .status{
- background:#f7f2ff;padding:14px;border-radius:14px;
- color:#77549e;text-align:center;margin:15px 0
+ background:#9b5cff12;border:1px solid #a879ff30;
+ padding:14px;border-radius:14px;color:#d8c4ff;
+ text-align:center;margin:15px 0;font-size:14px;
 }
 .question{
- background:linear-gradient(135deg,#f4eaff,#fff0e9);
- padding:25px 18px;border-radius:20px;
+ background:linear-gradient(135deg,#28204c,#271633);
+ border:1px solid #b46cff77;
+ padding:27px 19px;border-radius:20px;
  font-size:22px;font-weight:bold;line-height:1.5;
  text-align:center;margin:20px 0;
- animation:appear .4s ease
+ box-shadow:0 0 25px #a34df022,inset 0 0 20px #a34df00c;
+ animation:questionIn .5s ease;
+}
+@keyframes questionIn{
+ from{opacity:0;transform:scale(.96)}
+ to{opacity:1;transform:scale(1)}
 }
 .choices{display:flex;gap:12px;margin-top:17px}
-.choices button{flex:1;font-size:19px;padding:20px 5px}
-.big-player{text-align:center;font-size:27px;font-weight:900;color:#8555bd;margin:15px 0}
-.small{font-size:13px;color:#a49aaa;text-align:center}
-footer{text-align:center;color:#b2a8bc;font-size:12px;padding:15px}
-button:disabled{opacity:.5;cursor:not-allowed}
+.choices button{
+ flex:1;font-size:18px;padding:20px 5px;color:white;
+}
+.read{
+ background:linear-gradient(135deg,#a13fff,#7137db);
+ box-shadow:0 0 24px #a13fff66;
+}
+.eat{
+ background:linear-gradient(135deg,#ff4ca9,#e52f76);
+ box-shadow:0 0 24px #ff4ca966;
+}
+.big-player{
+ text-align:center;font-size:26px;font-weight:900;
+ color:#e4c7ff;margin:17px 0;
+ text-shadow:0 0 18px #a34df066;
+}
+.small{font-size:12px;color:var(--muted);text-align:center}
+footer{text-align:center;color:#6e6684;font-size:11px;padding:18px}
+.admin-panel{border-color:#ff4fba55}
+.admin-panel h2{color:#ff9bd6}
+.question-item{
+ display:flex;align-items:center;gap:9px;
+ padding:12px;margin:9px 0;
+ background:#ffffff08;border:1px solid #ffffff12;
+ border-radius:13px;
+}
+.question-item span{flex:1;font-size:13px;line-height:1.45}
+.delete-btn{
+ background:#ff477522;border:1px solid #ff477766;
+ color:#ff8aa9;padding:9px 12px;font-size:12px;
+}
+.add-btn{
+ width:100%;margin-top:8px;
+ background:linear-gradient(100deg,#a13fff,#e044b4);
+ color:white;
+}
+#message{margin:12px 0;min-height:18px}
+@media(max-width:380px){
+ .card{padding:18px}
+ .choices button{font-size:16px}
+ .question{font-size:20px}
+}
 </style>
 </head>
 <body>
 <div class="container">
-
 <header>
  <div class="logo">THE PARTY GAME</div>
  <h1>УНШ <span>ЭСВЭЛ</span> ИД</h1>
  <div class="subtitle">Нууц асуулт • Чиний сонголт</div>
 </header>
-
-<!-- НҮҮР -->
 <section id="home" class="card">
  <h2>🎉 Тоглоом эхлүүлэх</h2>
  <button class="primary" onclick="createRoom()">＋ ШИНЭ ӨРӨӨ ҮҮСГЭХ</button>
@@ -95,8 +181,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <input id="joinName" placeholder="Өөрийн нэр">
  <button class="secondary" onclick="joinRoom()">ӨРӨӨНД НЭГДЭХ →</button>
 </section>
-
-<!-- ӨРӨӨ ҮҮСГЭСЭН -->
 <section id="created" class="card hidden">
  <h2>🎊 Таны өрөө бэлэн!</h2>
  <p class="small">Энэ кодыг найзууддаа явуулаарай.</p>
@@ -106,8 +190,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <input id="adminName" placeholder="Админы нэр">
  <button class="primary" onclick="joinAsAdmin()">ӨӨРИЙН НЭРЭЭР НЭГДЭХ</button>
 </section>
-
-<!-- ТОГЛООМ -->
 <section id="game" class="hidden">
  <div class="card">
   <div class="small">ӨРӨӨНИЙ КОД</div>
@@ -117,11 +199,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div class="status" id="roomStatus">Тоглогчдыг хүлээж байна...</div>
   <button id="startBtn" class="primary hidden" onclick="startGame()">🎮 ТОГЛООМ ЭХЛҮҮЛЭХ</button>
  </div>
-
  <div class="card">
   <div class="small" id="turnLabel">ТОГЛООМЫН ЯВЦ</div>
   <div class="big-player" id="currentPlayer">Хүлээж байна...</div>
-
   <div id="privateArea" class="hidden">
    <div class="status">🔒 Энэ бол чиний нууц асуулт. Бусдад бүү харуулаарай!</div>
    <div class="question" id="privateQuestion"></div>
@@ -130,55 +210,51 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <button class="eat" onclick="chooseAction('eat')">🍽️ ИД</button>
    </div>
   </div>
-
-  <div id="waitingArea" class="status hidden">
-   ⏳ Ээлжийг чинь хүлээнэ үү...
-  </div>
-
+  <div id="waitingArea" class="status hidden"></div>
   <div id="chosenArea" class="status hidden"></div>
-
-  <button id="nextBtn" class="primary hidden" onclick="nextTurn()">
-   ДАРААГИЙН ТОГЛОГЧ →
-  </button>
+  <button id="nextBtn" class="primary hidden" onclick="nextTurn()">ДАРААГИЙН ТОГЛОГЧ →</button>
  </div>
+ <section id="adminPanel" class="card admin-panel hidden">
+  <h2>⚙️ Асуултын удирдлага</h2>
+  <p class="small">Шинэ асуулт нэмэх эсвэл жагсаалтаас устгах.</p>
+  <input id="newQuestion" placeholder="Шинэ асуултаа бичнэ үү..." maxlength="300">
+  <button class="add-btn" onclick="addQuestion()">＋ АСУУЛТ НЭМЭХ</button>
+  <div id="questionList"></div>
+ </section>
 </section>
-
 <div id="message" class="small"></div>
 <footer>PLAY FAIR • HAVE FUN ✨</footer>
 </div>
-
 <script>
-// SUPABASE ТОХИРГОО
-const SUPABASE_URL = "https://ydbyvvlrvdghhvqkjkzl.supabase.co";
-const SUPABASE_KEY = "sb_publishable_vWAjR7t5YPEZSwhd7YbDPw_d38gFRem";
-
-const db = supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let roomCode = "";
-let playerToken = "";
-let playerName = "";
-let adminToken = "";
-let isAdmin = false;
-let lastQuestion = "";
-let pollTimer = null;
-
-const $ = id => document.getElementById(id);
-
+const SUPABASE_URL="https://ydbyvvlrvdghhvqkjkzl.supabase.co";
+const SUPABASE_KEY="sb_publishable_vWAjR7t5YPEZSwhd7YbDPw_d38gFRem";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let roomCode="";
+let playerToken="";
+let playerName="";
+let adminToken="";
+let isAdmin=false;
+let roomId=null;
+let realtimeChannel=null;
+let refreshRunning=false;
+let refreshAgain=false;
+let lastQuestion="";
+const $=id=>document.getElementById(id);
 async function rpc(name,args={}){
  const {data,error}=await db.rpc(name,args);
- if(error) throw error;
+ if(error)throw error;
  return data;
 }
-
 function show(id){
  ["home","created","game"].forEach(x=>$(x).classList.add("hidden"));
  $(id).classList.remove("hidden");
 }
-
-function message(text){
- $("message").innerText=text;
+function message(text){$("message").innerText=text}
+function hideTurnAreas(){
+ ["privateArea","waitingArea","chosenArea","nextBtn"].forEach(
+  id=>$(id).classList.add("hidden")
+ );
 }
-
 async function createRoom(){
  try{
   message("Өрөө үүсгэж байна...");
@@ -191,26 +267,19 @@ async function createRoom(){
   $("joinCode").value=roomCode;
   show("created");
   message("");
- }catch(e){
-  message("Алдаа: "+e.message);
- }
+ }catch(e){message("Алдаа: "+e.message)}
 }
-
 async function copyCode(){
  try{
   await navigator.clipboard.writeText(roomCode);
   message("Өрөөний код хуулагдлаа!");
- }catch(e){
-  message("Код: "+roomCode);
- }
+ }catch(e){message("Код: "+roomCode)}
 }
-
 async function joinAsAdmin(){
  const name=$("adminName").value.trim();
  if(!name){message("Нэрээ оруулна уу.");return}
  await join(name,roomCode);
 }
-
 async function joinRoom(){
  const code=$("joinCode").value.trim();
  const name=$("joinName").value.trim();
@@ -221,34 +290,65 @@ async function joinRoom(){
  isAdmin=!!adminToken;
  await join(name,code);
 }
-
 async function join(name,code){
  try{
   message("Өрөөнд нэгдэж байна...");
-  const data=await rpc("join_game_room",{
-   p_code:code,
-   p_name:name
-  });
+  const data=await rpc("join_game_room",{p_code:code,p_name:name});
   playerToken=data.player_token;
   playerName=name;
   localStorage.setItem("player_"+code,playerToken);
   localStorage.setItem("name_"+code,name);
   openGame();
- }catch(e){
-  message("Нэгдэж чадсангүй: "+e.message);
- }
+ }catch(e){message("Нэгдэж чадсангүй: "+e.message)}
 }
-
-function openGame(){
+async function openGame(){
  $("roomCodeDisplay").innerText=roomCode;
+ $("adminPanel").classList.toggle("hidden",!isAdmin);
  show("game");
- refreshGame();
- if(pollTimer)clearInterval(pollTimer);
- pollTimer=setInterval(refreshGame,2500);
+ try{
+  // Өрөөний UUID-г авч Realtime subscription үүсгэнэ.
+  roomId=await rpc("get_game_room_id",{p_code:roomCode});
+  subscribeRealtime();
+ }catch(e){
+  message("Realtime тохиргоо олдсонгүй. SQL тохиргоогоо шалгана уу: "+e.message);
+ }
+ await refreshGame();
+ if(isAdmin)await loadQuestions();
 }
-
+function subscribeRealtime(){
+ if(realtimeChannel){
+  db.removeChannel(realtimeChannel);
+  realtimeChannel=null;
+ }
+ if(!roomId)return;
+ realtimeChannel=db.channel("game-room-"+roomId)
+  .on("postgres_changes",{
+   event:"*",schema:"public",table:"game_rooms",
+   filter:"id=eq."+roomId
+  },()=>scheduleRefresh())
+  .on("postgres_changes",{
+   event:"*",schema:"public",table:"game_players",
+   filter:"room_id=eq."+roomId
+  },()=>scheduleRefresh())
+  .subscribe(status=>{
+   if(status==="SUBSCRIBED"){
+    message("🟢 Live холболт идэвхтэй");
+    scheduleRefresh();
+   }
+  });
+}
+let refreshTimer=null;
+function scheduleRefresh(){
+ if(refreshTimer)clearTimeout(refreshTimer);
+ refreshTimer=setTimeout(()=>refreshGame(),250);
+}
 async function refreshGame(){
  if(!roomCode)return;
+ if(refreshRunning){
+  refreshAgain=true;
+  return;
+ }
+ refreshRunning=true;
  try{
   const state=await rpc("get_game_state",{p_code:roomCode});
   $("playerList").innerHTML="";
@@ -258,43 +358,36 @@ async function refreshGame(){
    el.textContent="👤 "+p.name;
    $("playerList").appendChild(el);
   });
-
   $("startBtn").classList.toggle("hidden",
-   !(isAdmin && state.status==="waiting"));
-
+   !(isAdmin&&state.status==="waiting"));
   if(state.status==="waiting"){
-   $("roomStatus").innerText="🟢 "+state.players.length+" тоглогч нэгдлээ. Тоглоом эхлэхийг хүлээж байна.";
+   $("roomStatus").innerText="🟢 "+state.players.length+
+    " тоглогч нэгдлээ. Тоглоом эхлэхийг хүлээж байна.";
    $("turnLabel").innerText="ТОГЛООМ ЭХЛЭЭГҮЙ";
    $("currentPlayer").innerText="Тоглогчдыг хүлээж байна...";
    hideTurnAreas();
    return;
   }
-
   $("roomStatus").innerText="🎮 Тоглоом явагдаж байна";
   $("turnLabel").innerText="ЭЭЛЖ "+state.turn_number;
   $("currentPlayer").innerText="👑 "+(state.current_player||"");
-
   const myTurn=state.current_player===playerName;
   $("privateArea").classList.add("hidden");
   $("waitingArea").classList.add("hidden");
   $("chosenArea").classList.add("hidden");
   $("nextBtn").classList.add("hidden");
-
   if(state.current_action){
    $("chosenArea").classList.remove("hidden");
    $("chosenArea").innerText=
     state.current_action==="read"
     ?"📖 "+state.current_player+" УНШ сонголоо!"
     :"🍽️ "+state.current_player+" ИД сонголоо!";
-
    if(isAdmin)$("nextBtn").classList.remove("hidden");
    return;
   }
-
   if(myTurn){
    const data=await rpc("get_my_game_question",{
-    p_code:roomCode,
-    p_player_token:playerToken
+    p_code:roomCode,p_player_token:playerToken
    });
    $("privateQuestion").innerText=data.question;
    $("privateArea").classList.remove("hidden");
@@ -302,58 +395,104 @@ async function refreshGame(){
    $("waitingArea").classList.remove("hidden");
    $("waitingArea").innerText="⏳ "+state.current_player+"-ийн ээлж. Түр хүлээнэ үү.";
   }
-
  }catch(e){
   message("Холболтын алдаа: "+e.message);
+ }finally{
+  refreshRunning=false;
+  if(refreshAgain){
+   refreshAgain=false;
+   scheduleRefresh();
+  }
  }
 }
-
-function hideTurnAreas(){
- ["privateArea","waitingArea","chosenArea","nextBtn"].forEach(
-  id=>$(id).classList.add("hidden")
- );
-}
-
 async function startGame(){
  try{
-  await rpc("start_game",{
-   p_code:roomCode,
-   p_admin_token:adminToken
-  });
+  await rpc("start_game",{p_code:roomCode,p_admin_token:adminToken});
   message("Тоглоом эхэллээ! 🎉");
   refreshGame();
- }catch(e){
-  message("Алдаа: "+e.message);
- }
+ }catch(e){message("Алдаа: "+e.message)}
 }
-
 async function chooseAction(action){
  try{
   await rpc("choose_game_action",{
-   p_code:roomCode,
-   p_player_token:playerToken,
-   p_action:action
+   p_code:roomCode,p_player_token:playerToken,p_action:action
   });
   $("privateArea").classList.add("hidden");
   message("Сонголт бүртгэгдлээ!");
   refreshGame();
- }catch(e){
-  message("Алдаа: "+e.message);
- }
+ }catch(e){message("Алдаа: "+e.message)}
 }
-
 async function nextTurn(){
  try{
   await rpc("advance_game_turn",{
-   p_code:roomCode,
-   p_admin_token:adminToken
+   p_code:roomCode,p_admin_token:adminToken
   });
   message("Дараагийн ээлж эхэллээ!");
   refreshGame();
- }catch(e){
-  message("Алдаа: "+e.message);
- }
+ }catch(e){message("Алдаа: "+e.message)}
 }
+// АДМИНЫ АСУУЛТЫН УДИРДЛАГА
+async function loadQuestions(){
+ if(!isAdmin)return;
+ try{
+  const questions=await rpc("admin_get_questions",{
+   p_code:roomCode,p_admin_token:adminToken
+  });
+  renderQuestions(questions||[]);
+ }catch(e){message("Асуултуудыг авч чадсангүй: "+e.message)}
+}
+function renderQuestions(questions){
+ const list=$("questionList");
+ list.innerHTML="";
+ if(!questions.length){
+  list.innerHTML='<p class="small">Одоогоор асуулт алга.</p>';
+  return;
+ }
+ questions.forEach(q=>{
+  const item=document.createElement("div");
+  item.className="question-item";
+  const text=document.createElement("span");
+  text.textContent=q.question;
+  const del=document.createElement("button");
+  del.className="delete-btn";
+  del.textContent="УСТГАХ";
+  del.onclick=()=>deleteQuestion(q.id);
+  item.append(text,del);
+  list.appendChild(item);
+ });
+}
+async function addQuestion(){
+ const question=$("newQuestion").value.trim();
+ if(question.length<5){
+  message("Асуулт дор хаяж 5 тэмдэгт байх ёстой.");
+  return;
+ }
+ try{
+  await rpc("admin_add_question",{
+   p_code:roomCode,
+   p_admin_token:adminToken,
+   p_question:question
+  });
+  $("newQuestion").value="";
+  message("Шинэ асуулт нэмэгдлээ! ✨");
+  await loadQuestions();
+ }catch(e){message("Асуулт нэмэхэд алдаа гарлаа: "+e.message)}
+}
+async function deleteQuestion(id){
+ if(!confirm("Энэ асуултыг устгах уу?"))return;
+ try{
+  await rpc("admin_delete_question",{
+   p_code:roomCode,
+   p_admin_token:adminToken,
+   p_question_id:id
+  });
+  message("Асуулт устгагдлаа.");
+  await loadQuestions();
+ }catch(e){message("Устгах боломжгүй: "+e.message)}
+}
+window.addEventListener("beforeunload",()=>{
+ if(realtimeChannel)db.removeChannel(realtimeChannel);
+});
 </script>
 </body>
 </html>
