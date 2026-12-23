@@ -3,227 +3,278 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>УНШ ЭСВЭЛ ИД — Neon Party</title>
+<meta name="theme-color" content="#080817">
+<title>УНШ ЭСВЭЛ ИД | Cyber Carnival</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
- --bg:#090817;--card:#151329;--purple:#9b5cff;
- --pink:#ff4fba;--blue:#35c9ff;--text:#f8f4ff;
- --muted:#a49bbd;--border:#ffffff16;
+  --bg:#080817;
+  --purple:#a855f7;
+  --pink:#ff4d9d;
+  --blue:#39d5ff;
+  --orange:#ffad42;
+  --text:#fffaff;
+  --muted:#aaa6c5;
 }
 *{box-sizing:border-box}
 body{
- margin:0;padding:20px 15px;min-height:100vh;
- font-family:Arial,sans-serif;color:var(--text);
- background:
- radial-gradient(ellipse at 10% 5%,#6426a544,transparent 35%),
- radial-gradient(ellipse at 90% 30%,#e52d9b25,transparent 35%),
- radial-gradient(ellipse at 50% 100%,#1559a833,transparent 40%),
- var(--bg);
- overflow-x:hidden;
+  margin:0;padding:20px 15px;min-height:100vh;
+  overflow-x:hidden;font-family:Inter,Arial,sans-serif;color:var(--text);
+  background:
+    radial-gradient(ellipse at 10% 10%,#a855f744,transparent 35%),
+    radial-gradient(ellipse at 90% 15%,#ff4d9d30,transparent 32%),
+    radial-gradient(ellipse at 50% 100%,#19baff25,transparent 40%),
+    linear-gradient(135deg,#080817,#111027 55%,#09091a);
 }
-body:before,body:after{
- content:"";position:fixed;width:220px;height:220px;
- border-radius:50%;filter:blur(90px);opacity:.22;
- pointer-events:none;z-index:-1;
- animation:float 9s ease-in-out infinite alternate;
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%,white 50%,transparent),
+    radial-gradient(2px 2px at 70% 20%,#ff80c8 50%,transparent),
+    radial-gradient(2px 2px at 40% 80%,#64dfff 50%,transparent),
+    radial-gradient(2px 2px at 85% 75%,white 50%,transparent);
+  background-size:180px 180px;animation:stars 12s linear infinite;
 }
-body:before{background:#a13cff;top:10%;left:-100px}
-body:after{background:#ff36b5;right:-100px;bottom:5%;animation-delay:2s}
-@keyframes float{to{transform:translate(50px,35px) scale(1.2)}}
-.container{max-width:490px;margin:auto}
-header{text-align:center;padding:28px 0 24px}
+@keyframes stars{to{transform:translateY(-90px)}}
+.container{position:relative;z-index:1;max-width:490px;margin:auto}
+header{text-align:center;padding:30px 0 28px}
 .logo{
- font-size:12px;font-weight:bold;letter-spacing:5px;
- color:var(--blue);text-shadow:0 0 15px #35c9ff88
+  display:inline-block;padding:9px 17px;border:1px solid #ffffff25;
+  border-radius:30px;color:#83eaff;background:#ffffff0a;
+  font-size:10px;font-weight:900;letter-spacing:4px;
+  box-shadow:0 0 25px #39d5ff22;
 }
 h1{
- font-size:clamp(32px,9vw,43px);margin:14px 0;
- font-weight:1000;letter-spacing:-1px;
- text-shadow:0 0 25px #a855f766
+  font-size:clamp(38px,10vw,52px);line-height:1.1;
+  font-weight:1000;letter-spacing:-2px;margin:22px 0 12px;
+  text-shadow:0 5px 35px #a855f744;
 }
 h1 span{
- background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue));
- -webkit-background-clip:text;background-clip:text;color:transparent
+  background:linear-gradient(90deg,#ff69b4,#b66aff,#4edcff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.subtitle{color:var(--muted);font-size:13px;letter-spacing:1px}
+.subtitle{color:#c2b6df;font-size:12px;letter-spacing:2px}
 .card{
- background:linear-gradient(145deg,#1b1932ee,#111020f5);
- border:1px solid var(--border);border-radius:23px;
- padding:23px;margin-bottom:16px;
- box-shadow:0 12px 40px #0005,0 0 22px #9b5cff0c;
- animation:appear .4s ease;
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#201b3beF,#111126f5);
+  border:1px solid #ffffff1c;border-radius:26px;
+  padding:23px;margin-bottom:17px;
+  box-shadow:0 18px 45px #0006,inset 0 1px 0 #ffffff12;
+  backdrop-filter:blur(18px);
+  animation:cardIn .5s cubic-bezier(.2,.8,.2,1);
 }
-@keyframes appear{
- from{opacity:0;transform:translateY(14px)}
- to{opacity:1;transform:translateY(0)}
+.card::before{
+  content:"";position:absolute;width:180px;height:180px;
+  right:-100px;top:-110px;border-radius:50%;
+  background:#a855f722;filter:blur(35px);pointer-events:none;
 }
-h2{font-size:19px;margin:0 0 16px}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(18px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+h2{position:relative;font-size:19px;font-weight:850;margin:0 0 17px}
 input{
- width:100%;padding:15px;margin:7px 0;
- border:1px solid #ffffff20;border-radius:13px;
- font-size:15px;outline:none;
- background:#0d0b1b;color:white;
- transition:.2s;
+  width:100%;padding:16px;margin:7px 0;border-radius:15px;
+  border:1px solid #ffffff20;background:#09091b;
+  color:white;font-size:15px;outline:none;transition:.25s;
 }
-input:focus{border-color:var(--purple);box-shadow:0 0 15px #9b5cff33}
-input::placeholder{color:#827a99}
+input:focus{
+  border-color:#bd70ff;
+  box-shadow:0 0 0 3px #a855f722,0 0 22px #a855f733;
+}
+input::placeholder{color:#817c9e}
 button{
- border:0;border-radius:14px;padding:15px;
- font-size:14px;font-weight:800;cursor:pointer;
- transition:transform .2s,filter .2s,box-shadow .2s;
+  border:0;border-radius:16px;padding:16px;font-size:14px;
+  font-weight:900;letter-spacing:.4px;cursor:pointer;
+  transition:transform .22s,filter .22s,box-shadow .22s;
 }
-button:hover{filter:brightness(1.13);transform:translateY(-2px)}
-button:active{transform:scale(.97)}
-button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+button:hover{transform:translateY(-3px);filter:brightness(1.12)}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.5;cursor:not-allowed}
 .primary{
- width:100%;margin-top:10px;color:white;
- background:linear-gradient(100deg,#8b45ef,#d447c5);
- box-shadow:0 0 22px #a34df044;
+  width:100%;margin-top:11px;color:white;
+  background:linear-gradient(100deg,#a34cff,#e34da9,#ff875b);
+  background-size:200% 100%;box-shadow:0 8px 28px #b64dce44;
 }
+.primary:hover{background-position:100% 0;box-shadow:0 10px 35px #e34da955}
 .secondary{
- width:100%;margin-top:10px;color:white;
- background:linear-gradient(100deg,#176fbd,#347ce0);
- box-shadow:0 0 18px #268dff33;
+  width:100%;margin-top:10px;color:white;
+  background:linear-gradient(100deg,#176ed1,#4c7bff);
+  box-shadow:0 8px 25px #327aff33;
 }
 .hidden{display:none!important}
-.or{text-align:center;color:#817895;margin:17px}
+.or{text-align:center;color:#8f88ad;font-size:12px;margin:20px;letter-spacing:3px}
 .room-code{
- font-size:34px;font-weight:1000;letter-spacing:7px;
- color:#fff;background:linear-gradient(100deg,#752ce7,#d13db5);
- border:1px solid #ffffff25;border-radius:17px;
- padding:17px;margin:15px 0;text-align:center;
- text-shadow:0 0 15px #fff8;
- box-shadow:0 0 25px #a34df044;
+  text-align:center;padding:20px 10px;margin:16px 0;border-radius:20px;
+  font-size:37px;font-weight:1000;letter-spacing:8px;color:white;
+  background:linear-gradient(120deg,#7738d8,#d63caa,#ed774c);
+  box-shadow:0 10px 35px #b54ad544;text-shadow:0 2px 15px #ffffff55;
 }
-.players{display:flex;flex-wrap:wrap;gap:9px}
+.pin-box{
+  margin:17px 0;padding:20px;border-radius:20px;text-align:center;
+  background:linear-gradient(140deg,#ff4d9d18,#a855f71c);
+  border:1px solid #ff70ba55;
+}
+.pin-code{
+  margin:12px 0;color:#ff91cf;font-size:34px;
+  font-weight:1000;letter-spacing:9px;text-shadow:0 0 22px #ff4d9d88;
+}
+.small{text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+.players{display:flex;flex-wrap:wrap;gap:10px}
 .player-tag{
- background:#9b5cff18;border:1px solid #a879ff44;
- padding:10px 13px;border-radius:30px;
- font-size:13px;color:#e3d3ff;
+  display:inline-flex;align-items:center;padding:11px 15px;
+  border-radius:30px;color:#f2e5ff;font-size:13px;font-weight:700;
+  background:linear-gradient(120deg,#a855f728,#ff4d9d20);
+  border:1px solid #c17bff55;box-shadow:0 4px 15px #a855f711;
+  animation:playerIn .35s ease;
+}
+@keyframes playerIn{
+  from{opacity:0;transform:scale(.85)}
+  to{opacity:1;transform:scale(1)}
 }
 .status{
- background:#9b5cff12;border:1px solid #a879ff30;
- padding:14px;border-radius:14px;color:#d8c4ff;
- text-align:center;margin:15px 0;font-size:14px;
+  padding:16px;margin:15px 0;text-align:center;color:#e4d8ff;
+  font-size:14px;line-height:1.5;border:1px solid #a855f744;
+  border-radius:17px;background:linear-gradient(120deg,#a855f71c,#39d5ff0d);
 }
 .question{
- background:linear-gradient(135deg,#28204c,#271633);
- border:1px solid #b46cff77;
- padding:27px 19px;border-radius:20px;
- font-size:22px;font-weight:bold;line-height:1.5;
- text-align:center;margin:20px 0;
- box-shadow:0 0 25px #a34df022,inset 0 0 20px #a34df00c;
- animation:questionIn .5s ease;
+  margin:20px 0;padding:30px 20px;border-radius:22px;
+  border:1px solid #bd83ff77;
+  background:
+    radial-gradient(circle at top right,#ff4d9d33,transparent 50%),
+    linear-gradient(145deg,#30205a,#17132e);
+  text-align:center;font-size:23px;font-weight:900;line-height:1.5;
+  box-shadow:0 0 35px #a855f733;animation:questionIn .45s ease;
 }
 @keyframes questionIn{
- from{opacity:0;transform:scale(.96)}
- to{opacity:1;transform:scale(1)}
+  from{opacity:0;transform:scale(.94)}
+  to{opacity:1;transform:scale(1)}
 }
-.choices{display:flex;gap:12px;margin-top:17px}
+.choices{display:flex;gap:13px;margin-top:17px}
 .choices button{
- flex:1;font-size:18px;padding:20px 5px;color:white;
+  flex:1;min-height:82px;color:white;font-size:19px;
+  font-weight:1000;border-radius:20px;
 }
 .read{
- background:linear-gradient(135deg,#a13fff,#7137db);
- box-shadow:0 0 24px #a13fff66;
+  background:linear-gradient(140deg,#a64dff,#5c45dc);
+  box-shadow:0 8px 28px #954cff55;
 }
 .eat{
- background:linear-gradient(135deg,#ff4ca9,#e52f76);
- box-shadow:0 0 24px #ff4ca966;
+  background:linear-gradient(140deg,#ff4d9d,#ff874d);
+  box-shadow:0 8px 28px #ff4d9d44;
 }
 .big-player{
- text-align:center;font-size:26px;font-weight:900;
- color:#e4c7ff;margin:17px 0;
- text-shadow:0 0 18px #a34df066;
+  margin:22px 0;text-align:center;font-size:27px;
+  font-weight:1000;color:#e9caff;text-shadow:0 0 24px #a855f777;
 }
-.small{font-size:12px;color:var(--muted);text-align:center}
-footer{text-align:center;color:#6e6684;font-size:11px;padding:18px}
-.admin-panel{border-color:#ff4fba55}
-.admin-panel h2{color:#ff9bd6}
+.admin-panel{
+  border-color:#ff65b755;
+  background:linear-gradient(145deg,#26152fee,#151126f5);
+}
+.admin-panel h2{color:#ff9bd3}
 .question-item{
- display:flex;align-items:center;gap:9px;
- padding:12px;margin:9px 0;
- background:#ffffff08;border:1px solid #ffffff12;
- border-radius:13px;
+  display:flex;align-items:center;gap:10px;padding:13px;
+  margin:9px 0;border-radius:15px;border:1px solid #ffffff17;
+  background:#ffffff09;
 }
-.question-item span{flex:1;font-size:13px;line-height:1.45}
+.question-item span{flex:1;color:#eee6ff;font-size:13px;line-height:1.5}
 .delete-btn{
- background:#ff477522;border:1px solid #ff477766;
- color:#ff8aa9;padding:9px 12px;font-size:12px;
+  padding:10px 12px;color:#ff9bb5;background:#ff477522;
+  border:1px solid #ff477755;font-size:11px;
 }
 .add-btn{
- width:100%;margin-top:8px;
- background:linear-gradient(100deg,#a13fff,#e044b4);
- color:white;
+  width:100%;margin-top:10px;color:white;
+  background:linear-gradient(100deg,#a34cff,#e34da9);
+  box-shadow:0 8px 25px #a855f733;
 }
-#message{margin:12px 0;min-height:18px}
+#message{min-height:20px;margin:14px 0;color:#8deaff;font-size:12px}
+.divider{
+  height:1px;margin:23px 0;
+  background:linear-gradient(90deg,transparent,#ffffff30,transparent);
+}
+footer{
+  padding:22px;text-align:center;color:#77718f;
+  font-size:10px;letter-spacing:3px;
+}
 @media(max-width:380px){
- .card{padding:18px}
- .choices button{font-size:16px}
- .question{font-size:20px}
+  .card{padding:18px}
+  .question{font-size:20px}
+  .choices button{font-size:16px}
+  .room-code{font-size:31px}
 }
 </style>
 </head>
 <body>
 <div class="container">
 <header>
- <div class="logo">THE PARTY GAME</div>
- <h1>УНШ <span>ЭСВЭЛ</span> ИД</h1>
- <div class="subtitle">Нууц асуулт • Чиний сонголт</div>
+  <div class="logo">✦ THE PARTY GAME ✦</div>
+  <h1>УНШ <span>ЭСВЭЛ</span> ИД</h1>
+  <div class="subtitle">НУУЦ АСУУЛТ • ЧИНИЙ СОНГОЛТ</div>
 </header>
 <section id="home" class="card">
- <h2>🎉 Тоглоом эхлүүлэх</h2>
- <button class="primary" onclick="createRoom()">＋ ШИНЭ ӨРӨӨ ҮҮСГЭХ</button>
- <div class="or">эсвэл</div>
- <h2>Өрөөнд нэгдэх</h2>
- <input id="joinCode" placeholder="6 оронтой өрөөний код" maxlength="6">
- <input id="joinName" placeholder="Өөрийн нэр">
- <button class="secondary" onclick="joinRoom()">ӨРӨӨНД НЭГДЭХ →</button>
+  <h2>🎉 Тоглоом эхлүүлэх</h2>
+  <button class="primary" onclick="createRoom()">✦ ШИНЭ ӨРӨӨ ҮҮСГЭХ</button>
+  <div class="or">— ЭСВЭЛ —</div>
+  <h2>👥 Өрөөнд нэгдэх</h2>
+  <input id="joinCode" placeholder="6 оронтой өрөөний код" maxlength="6">
+  <input id="joinName" placeholder="Өөрийн нэр">
+  <button class="secondary" onclick="joinRoom()">ӨРӨӨНД НЭГДЭХ →</button>
+  <div class="divider"></div>
+  <h2>🔐 Админ нэвтрэх</h2>
+  <input id="adminLoginRoom" placeholder="Өрөөний код" maxlength="6">
+  <input id="adminLoginPin" placeholder="6 оронтой админ PIN" maxlength="6" inputmode="numeric">
+  <input id="adminLoginName" placeholder="Админы нэр">
+  <button class="primary" onclick="adminLogin()">АДМИНААР НЭВТРЭХ →</button>
 </section>
 <section id="created" class="card hidden">
- <h2>🎊 Таны өрөө бэлэн!</h2>
- <p class="small">Энэ кодыг найзууддаа явуулаарай.</p>
- <div class="room-code" id="createdCode"></div>
- <button class="secondary" onclick="copyCode()">📋 КОД ХУУЛАХ</button>
- <p class="small">Та өөрөө ч бас нэрээ оруулж нэгдээрэй.</p>
- <input id="adminName" placeholder="Админы нэр">
- <button class="primary" onclick="joinAsAdmin()">ӨӨРИЙН НЭРЭЭР НЭГДЭХ</button>
+  <h2>🎊 Таны өрөө бэлэн!</h2>
+  <p class="small">Өрөөний кодыг найзууддаа явуулаарай.</p>
+  <div class="room-code" id="createdCode"></div>
+  <button class="secondary" onclick="copyCode()">📋 ӨРӨӨНИЙ КОД ХУУЛАХ</button>
+  <div class="pin-box">
+    <div class="small">🔐 ТАНЫ АДМИН PIN</div>
+    <div class="pin-code" id="createdPin">------</div>
+    <div class="small">Энэ кодыг зөвхөн админ ашиглана.</div>
+    <button class="secondary" onclick="copyPin()">PIN ХУУЛАХ</button>
+  </div>
+  <p class="small">Тоглоомоо удирдахын тулд нэрээ оруулна уу.</p>
+  <input id="adminName" placeholder="Админы нэр">
+  <button class="primary" onclick="joinAsAdmin()">ӨӨРИЙН НЭРЭЭР НЭГДЭХ</button>
 </section>
 <section id="game" class="hidden">
- <div class="card">
-  <div class="small">ӨРӨӨНИЙ КОД</div>
-  <div class="room-code" id="roomCodeDisplay"></div>
-  <h2>👥 Тоглогчид</h2>
-  <div class="players" id="playerList"></div>
-  <div class="status" id="roomStatus">Тоглогчдыг хүлээж байна...</div>
-  <button id="startBtn" class="primary hidden" onclick="startGame()">🎮 ТОГЛООМ ЭХЛҮҮЛЭХ</button>
- </div>
- <div class="card">
-  <div class="small" id="turnLabel">ТОГЛООМЫН ЯВЦ</div>
-  <div class="big-player" id="currentPlayer">Хүлээж байна...</div>
-  <div id="privateArea" class="hidden">
-   <div class="status">🔒 Энэ бол чиний нууц асуулт. Бусдад бүү харуулаарай!</div>
-   <div class="question" id="privateQuestion"></div>
-   <div class="choices">
-    <button class="read" onclick="chooseAction('read')">📖 УНШ</button>
-    <button class="eat" onclick="chooseAction('eat')">🍽️ ИД</button>
-   </div>
+  <div class="card">
+    <div class="small">ӨРӨӨНИЙ КОД</div>
+    <div class="room-code" id="roomCodeDisplay"></div>
+    <h2>👥 Тоглогчид</h2>
+    <div class="players" id="playerList"></div>
+    <div class="status" id="roomStatus">Тоглогчдыг хүлээж байна...</div>
+    <button id="startBtn" class="primary hidden" onclick="startGame()">🎮 ТОГЛООМ ЭХЛҮҮЛЭХ</button>
   </div>
-  <div id="waitingArea" class="status hidden"></div>
-  <div id="chosenArea" class="status hidden"></div>
-  <button id="nextBtn" class="primary hidden" onclick="nextTurn()">ДАРААГИЙН ТОГЛОГЧ →</button>
- </div>
- <section id="adminPanel" class="card admin-panel hidden">
-  <h2>⚙️ Асуултын удирдлага</h2>
-  <p class="small">Шинэ асуулт нэмэх эсвэл жагсаалтаас устгах.</p>
-  <input id="newQuestion" placeholder="Шинэ асуултаа бичнэ үү..." maxlength="300">
-  <button class="add-btn" onclick="addQuestion()">＋ АСУУЛТ НЭМЭХ</button>
-  <div id="questionList"></div>
- </section>
+  <div class="card">
+    <div class="small" id="turnLabel">ТОГЛООМЫН ЯВЦ</div>
+    <div class="big-player" id="currentPlayer">Хүлээж байна...</div>
+    <div id="privateArea" class="hidden">
+      <div class="status">🔒 Энэ бол чиний нууц асуулт.</div>
+      <div class="question" id="privateQuestion"></div>
+      <div class="choices">
+        <button class="read" onclick="chooseAction('read')">📖 УНШ</button>
+        <button class="eat" onclick="chooseAction('eat')">🍽️ ИД</button>
+      </div>
+    </div>
+    <div id="waitingArea" class="status hidden"></div>
+    <div id="chosenArea" class="status hidden"></div>
+    <button id="nextBtn" class="primary hidden" onclick="nextTurn()">ДАРААГИЙН ТОГЛОГЧ →</button>
+  </div>
+  <section id="adminPanel" class="card admin-panel hidden">
+    <h2>⚙️ Асуултын удирдлага</h2>
+    <p class="small">Шинэ асуулт нэмэх эсвэл устгах.</p>
+    <input id="newQuestion" placeholder="Шинэ асуултаа бичнэ үү..." maxlength="300">
+    <button class="add-btn" onclick="addQuestion()">＋ АСУУЛТ НЭМЭХ</button>
+    <div id="questionList"></div>
+  </section>
 </section>
 <div id="message" class="small"></div>
-<footer>PLAY FAIR • HAVE FUN ✨</footer>
+<footer>✦ PLAY FAIR • HAVE FUN ✦</footer>
 </div>
 <script>
 const SUPABASE_URL="https://ydbyvvlrvdghhvqkjkzl.supabase.co";
@@ -233,265 +284,298 @@ let roomCode="";
 let playerToken="";
 let playerName="";
 let adminToken="";
+let adminPin="";
 let isAdmin=false;
 let roomId=null;
 let realtimeChannel=null;
 let refreshRunning=false;
 let refreshAgain=false;
-let lastQuestion="";
+let refreshTimer=null;
 const $=id=>document.getElementById(id);
 async function rpc(name,args={}){
- const {data,error}=await db.rpc(name,args);
- if(error)throw error;
- return data;
+  const {data,error}=await db.rpc(name,args);
+  if(error)throw error;
+  return data;
 }
 function show(id){
- ["home","created","game"].forEach(x=>$(x).classList.add("hidden"));
- $(id).classList.remove("hidden");
+  ["home","created","game"].forEach(x=>$(x).classList.add("hidden"));
+  $(id).classList.remove("hidden");
 }
 function message(text){$("message").innerText=text}
 function hideTurnAreas(){
- ["privateArea","waitingArea","chosenArea","nextBtn"].forEach(
-  id=>$(id).classList.add("hidden")
- );
+  ["privateArea","waitingArea","chosenArea","nextBtn"].forEach(
+    id=>$(id).classList.add("hidden")
+  );
 }
 async function createRoom(){
- try{
-  message("Өрөө үүсгэж байна...");
-  const data=await rpc("create_game_room");
-  roomCode=data.code;
-  adminToken=data.admin_token;
-  isAdmin=true;
-  localStorage.setItem("admin_"+roomCode,adminToken);
-  $("createdCode").innerText=roomCode;
-  $("joinCode").value=roomCode;
-  show("created");
-  message("");
- }catch(e){message("Алдаа: "+e.message)}
+  try{
+    message("Өрөө үүсгэж байна...");
+    const data=await rpc("create_game_room");
+    roomCode=data.code;
+    adminToken=String(data.admin_token);
+    isAdmin=true;
+    localStorage.setItem("admin_"+roomCode,adminToken);
+    adminPin=await rpc("get_admin_code",{
+      p_code:roomCode,p_admin_token:adminToken
+    });
+    $("createdCode").innerText=roomCode;
+    $("createdPin").innerText=adminPin;
+    show("created");
+    message("");
+  }catch(e){
+    message("Өрөө үүсгэхэд алдаа гарлаа: "+e.message);
+  }
 }
 async function copyCode(){
- try{
-  await navigator.clipboard.writeText(roomCode);
-  message("Өрөөний код хуулагдлаа!");
- }catch(e){message("Код: "+roomCode)}
+  try{
+    await navigator.clipboard.writeText(roomCode);
+    message("Өрөөний код хуулагдлаа!");
+  }catch(e){message("Өрөөний код: "+roomCode)}
+}
+async function copyPin(){
+  try{
+    await navigator.clipboard.writeText(adminPin);
+    message("Админ PIN хуулагдлаа!");
+  }catch(e){message("Админ PIN: "+adminPin)}
 }
 async function joinAsAdmin(){
- const name=$("adminName").value.trim();
- if(!name){message("Нэрээ оруулна уу.");return}
- await join(name,roomCode);
+  const name=$("adminName").value.trim();
+  if(!name){message("Нэрээ оруулна уу.");return}
+  await join(name,roomCode);
 }
 async function joinRoom(){
- const code=$("joinCode").value.trim();
- const name=$("joinName").value.trim();
- if(code.length!==6){message("6 оронтой код оруулна уу.");return}
- if(!name){message("Нэрээ оруулна уу.");return}
- roomCode=code;
- adminToken=localStorage.getItem("admin_"+roomCode)||"";
- isAdmin=!!adminToken;
- await join(name,code);
+  const code=$("joinCode").value.trim();
+  const name=$("joinName").value.trim();
+  if(code.length!==6){message("6 оронтой өрөөний код оруулна уу.");return}
+  if(!name){message("Нэрээ оруулна уу.");return}
+  roomCode=code;
+  adminToken=localStorage.getItem("admin_"+roomCode)||"";
+  isAdmin=!!adminToken;
+  await join(name,code);
+}
+async function adminLogin(){
+  const code=$("adminLoginRoom").value.trim();
+  const pin=$("adminLoginPin").value.trim();
+  const name=$("adminLoginName").value.trim();
+  if(code.length!==6){message("Өрөөний кодоо зөв оруулна уу.");return}
+  if(!/^\d{6}$/.test(pin)){message("6 оронтой PIN оруулна уу.");return}
+  if(!name){message("Админы нэрээ оруулна уу.");return}
+  try{
+    message("Админы эрх шалгаж байна...");
+    const result=await rpc("admin_login",{
+      p_code:code,p_admin_code:pin
+    });
+    roomCode=code;
+    adminToken=String(result.admin_token);
+    isAdmin=true;
+    localStorage.setItem("admin_"+roomCode,adminToken);
+    await join(name,code);
+  }catch(e){
+    message("Админ нэвтрэхэд алдаа гарлаа: "+e.message);
+  }
 }
 async function join(name,code){
- try{
-  message("Өрөөнд нэгдэж байна...");
-  const data=await rpc("join_game_room",{p_code:code,p_name:name});
-  playerToken=data.player_token;
-  playerName=name;
-  localStorage.setItem("player_"+code,playerToken);
-  localStorage.setItem("name_"+code,name);
-  openGame();
- }catch(e){message("Нэгдэж чадсангүй: "+e.message)}
+  try{
+    message("Өрөөнд нэгдэж байна...");
+    const data=await rpc("join_game_room",{
+      p_code:code,p_name:name
+    });
+    playerToken=data.player_token;
+    playerName=name;
+    localStorage.setItem("player_"+code,playerToken);
+    localStorage.setItem("name_"+code,name);
+    await openGame();
+  }catch(e){
+    message("Нэгдэж чадсангүй: "+e.message);
+  }
 }
 async function openGame(){
- $("roomCodeDisplay").innerText=roomCode;
- $("adminPanel").classList.toggle("hidden",!isAdmin);
- show("game");
- try{
-  // Өрөөний UUID-г авч Realtime subscription үүсгэнэ.
-  roomId=await rpc("get_game_room_id",{p_code:roomCode});
-  subscribeRealtime();
- }catch(e){
-  message("Realtime тохиргоо олдсонгүй. SQL тохиргоогоо шалгана уу: "+e.message);
- }
- await refreshGame();
- if(isAdmin)await loadQuestions();
+  $("roomCodeDisplay").innerText=roomCode;
+  $("adminPanel").classList.toggle("hidden",!isAdmin);
+  show("game");
+  try{
+    roomId=await rpc("get_game_room_id",{p_code:roomCode});
+    subscribeRealtime();
+  }catch(e){
+    message("Realtime холболтын алдаа: "+e.message);
+  }
+  await refreshGame();
+  if(isAdmin)await loadQuestions();
 }
 function subscribeRealtime(){
- if(realtimeChannel){
-  db.removeChannel(realtimeChannel);
-  realtimeChannel=null;
- }
- if(!roomId)return;
- realtimeChannel=db.channel("game-room-"+roomId)
-  .on("postgres_changes",{
-   event:"*",schema:"public",table:"game_rooms",
-   filter:"id=eq."+roomId
-  },()=>scheduleRefresh())
-  .on("postgres_changes",{
-   event:"*",schema:"public",table:"game_players",
-   filter:"room_id=eq."+roomId
-  },()=>scheduleRefresh())
-  .subscribe(status=>{
-   if(status==="SUBSCRIBED"){
-    message("🟢 Live холболт идэвхтэй");
-    scheduleRefresh();
-   }
-  });
+  if(realtimeChannel){
+    db.removeChannel(realtimeChannel);
+    realtimeChannel=null;
+  }
+  if(!roomId)return;
+  realtimeChannel=db.channel("room:"+roomId)
+    .on("broadcast",{event:"room_changed"},()=>{
+      scheduleRefresh();
+    })
+    .subscribe(status=>{
+      if(status==="SUBSCRIBED"){
+        message("🟢 Live холболт идэвхтэй");
+        scheduleRefresh();
+      }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
+        message("Realtime холболтыг шалгана уу.");
+      }
+    });
 }
-let refreshTimer=null;
 function scheduleRefresh(){
- if(refreshTimer)clearTimeout(refreshTimer);
- refreshTimer=setTimeout(()=>refreshGame(),250);
+  if(refreshTimer)clearTimeout(refreshTimer);
+  refreshTimer=setTimeout(()=>refreshGame(),150);
 }
 async function refreshGame(){
- if(!roomCode)return;
- if(refreshRunning){
-  refreshAgain=true;
-  return;
- }
- refreshRunning=true;
- try{
-  const state=await rpc("get_game_state",{p_code:roomCode});
-  $("playerList").innerHTML="";
-  (state.players||[]).forEach(p=>{
-   const el=document.createElement("span");
-   el.className="player-tag";
-   el.textContent="👤 "+p.name;
-   $("playerList").appendChild(el);
-  });
-  $("startBtn").classList.toggle("hidden",
-   !(isAdmin&&state.status==="waiting"));
-  if(state.status==="waiting"){
-   $("roomStatus").innerText="🟢 "+state.players.length+
-    " тоглогч нэгдлээ. Тоглоом эхлэхийг хүлээж байна.";
-   $("turnLabel").innerText="ТОГЛООМ ЭХЛЭЭГҮЙ";
-   $("currentPlayer").innerText="Тоглогчдыг хүлээж байна...";
-   hideTurnAreas();
-   return;
+  if(!roomCode)return;
+  if(refreshRunning){
+    refreshAgain=true;
+    return;
   }
-  $("roomStatus").innerText="🎮 Тоглоом явагдаж байна";
-  $("turnLabel").innerText="ЭЭЛЖ "+state.turn_number;
-  $("currentPlayer").innerText="👑 "+(state.current_player||"");
-  const myTurn=state.current_player===playerName;
-  $("privateArea").classList.add("hidden");
-  $("waitingArea").classList.add("hidden");
-  $("chosenArea").classList.add("hidden");
-  $("nextBtn").classList.add("hidden");
-  if(state.current_action){
-   $("chosenArea").classList.remove("hidden");
-   $("chosenArea").innerText=
-    state.current_action==="read"
-    ?"📖 "+state.current_player+" УНШ сонголоо!"
-    :"🍽️ "+state.current_player+" ИД сонголоо!";
-   if(isAdmin)$("nextBtn").classList.remove("hidden");
-   return;
+  refreshRunning=true;
+  try{
+    const state=await rpc("get_game_state",{p_code:roomCode});
+    $("playerList").innerHTML="";
+    (state.players||[]).forEach(p=>{
+      const el=document.createElement("span");
+      el.className="player-tag";
+      el.textContent="👤 "+p.name;
+      $("playerList").appendChild(el);
+    });
+    if(!state.players||state.players.length===0){
+      $("playerList").innerHTML='<span class="small">Одоогоор тоглогч алга.</span>';
+    }
+    $("startBtn").classList.toggle("hidden",
+      !(isAdmin&&state.status==="waiting"));
+    if(state.status==="waiting"){
+      $("roomStatus").innerText="🟢 "+(state.players||[]).length+
+        " тоглогч нэгдлээ. Тоглоом эхлэхийг хүлээж байна.";
+      $("turnLabel").innerText="ТОГЛООМ ЭХЛЭЭГҮЙ";
+      $("currentPlayer").innerText="Тоглогчдыг хүлээж байна...";
+      hideTurnAreas();
+      return;
+    }
+    $("roomStatus").innerText="🎮 Тоглоом явагдаж байна";
+    $("turnLabel").innerText="ЭЭЛЖ "+state.turn_number;
+    $("currentPlayer").innerText="👑 "+(state.current_player||"");
+    const myTurn=state.current_player===playerName;
+    $("privateArea").classList.add("hidden");
+    $("waitingArea").classList.add("hidden");
+    $("chosenArea").classList.add("hidden");
+    $("nextBtn").classList.add("hidden");
+    if(state.current_action){
+      $("chosenArea").classList.remove("hidden");
+      $("chosenArea").innerText=
+        state.current_action==="read"
+        ?"📖 "+state.current_player+" УНШ сонголоо!"
+        :"🍽️ "+state.current_player+" ИД сонголоо!";
+      if(isAdmin)$("nextBtn").classList.remove("hidden");
+      return;
+    }
+    if(myTurn){
+      const data=await rpc("get_my_game_question",{
+        p_code:roomCode,p_player_token:playerToken
+      });
+      $("privateQuestion").innerText=data.question;
+      $("privateArea").classList.remove("hidden");
+    }else{
+      $("waitingArea").classList.remove("hidden");
+      $("waitingArea").innerText="⏳ "+state.current_player+
+        "-ийн ээлж. Түр хүлээнэ үү.";
+    }
+  }catch(e){
+    message("Холболтын алдаа: "+e.message);
+  }finally{
+    refreshRunning=false;
+    if(refreshAgain){
+      refreshAgain=false;
+      scheduleRefresh();
+    }
   }
-  if(myTurn){
-   const data=await rpc("get_my_game_question",{
-    p_code:roomCode,p_player_token:playerToken
-   });
-   $("privateQuestion").innerText=data.question;
-   $("privateArea").classList.remove("hidden");
-  }else{
-   $("waitingArea").classList.remove("hidden");
-   $("waitingArea").innerText="⏳ "+state.current_player+"-ийн ээлж. Түр хүлээнэ үү.";
-  }
- }catch(e){
-  message("Холболтын алдаа: "+e.message);
- }finally{
-  refreshRunning=false;
-  if(refreshAgain){
-   refreshAgain=false;
-   scheduleRefresh();
-  }
- }
 }
 async function startGame(){
- try{
-  await rpc("start_game",{p_code:roomCode,p_admin_token:adminToken});
-  message("Тоглоом эхэллээ! 🎉");
-  refreshGame();
- }catch(e){message("Алдаа: "+e.message)}
+  try{
+    await rpc("start_game",{
+      p_code:roomCode,p_admin_token:adminToken
+    });
+    message("Тоглоом эхэллээ! 🎉");
+    await refreshGame();
+  }catch(e){message("Алдаа: "+e.message)}
 }
 async function chooseAction(action){
- try{
-  await rpc("choose_game_action",{
-   p_code:roomCode,p_player_token:playerToken,p_action:action
-  });
-  $("privateArea").classList.add("hidden");
-  message("Сонголт бүртгэгдлээ!");
-  refreshGame();
- }catch(e){message("Алдаа: "+e.message)}
+  try{
+    await rpc("choose_game_action",{
+      p_code:roomCode,p_player_token:playerToken,p_action:action
+    });
+    $("privateArea").classList.add("hidden");
+    message("Сонголт бүртгэгдлээ!");
+    await refreshGame();
+  }catch(e){message("Алдаа: "+e.message)}
 }
 async function nextTurn(){
- try{
-  await rpc("advance_game_turn",{
-   p_code:roomCode,p_admin_token:adminToken
-  });
-  message("Дараагийн ээлж эхэллээ!");
-  refreshGame();
- }catch(e){message("Алдаа: "+e.message)}
+  try{
+    await rpc("advance_game_turn",{
+      p_code:roomCode,p_admin_token:adminToken
+    });
+    message("Дараагийн ээлж эхэллээ!");
+    await refreshGame();
+  }catch(e){message("Алдаа: "+e.message)}
 }
-// АДМИНЫ АСУУЛТЫН УДИРДЛАГА
 async function loadQuestions(){
- if(!isAdmin)return;
- try{
-  const questions=await rpc("admin_get_questions",{
-   p_code:roomCode,p_admin_token:adminToken
-  });
-  renderQuestions(questions||[]);
- }catch(e){message("Асуултуудыг авч чадсангүй: "+e.message)}
+  if(!isAdmin)return;
+  try{
+    const questions=await rpc("admin_get_questions",{
+      p_code:roomCode,p_admin_token:adminToken
+    });
+    renderQuestions(questions||[]);
+  }catch(e){message("Асуултуудыг авч чадсангүй: "+e.message)}
 }
 function renderQuestions(questions){
- const list=$("questionList");
- list.innerHTML="";
- if(!questions.length){
-  list.innerHTML='<p class="small">Одоогоор асуулт алга.</p>';
-  return;
- }
- questions.forEach(q=>{
-  const item=document.createElement("div");
-  item.className="question-item";
-  const text=document.createElement("span");
-  text.textContent=q.question;
-  const del=document.createElement("button");
-  del.className="delete-btn";
-  del.textContent="УСТГАХ";
-  del.onclick=()=>deleteQuestion(q.id);
-  item.append(text,del);
-  list.appendChild(item);
- });
+  const list=$("questionList");
+  list.innerHTML="";
+  if(!questions.length){
+    list.innerHTML='<p class="small">Одоогоор асуулт алга.</p>';
+    return;
+  }
+  questions.forEach(q=>{
+    const item=document.createElement("div");
+    item.className="question-item";
+    const text=document.createElement("span");
+    text.textContent=q.question;
+    const del=document.createElement("button");
+    del.className="delete-btn";
+    del.textContent="УСТГАХ";
+    del.onclick=()=>deleteQuestion(q.id);
+    item.append(text,del);
+    list.appendChild(item);
+  });
 }
 async function addQuestion(){
- const question=$("newQuestion").value.trim();
- if(question.length<5){
-  message("Асуулт дор хаяж 5 тэмдэгт байх ёстой.");
-  return;
- }
- try{
-  await rpc("admin_add_question",{
-   p_code:roomCode,
-   p_admin_token:adminToken,
-   p_question:question
-  });
-  $("newQuestion").value="";
-  message("Шинэ асуулт нэмэгдлээ! ✨");
-  await loadQuestions();
- }catch(e){message("Асуулт нэмэхэд алдаа гарлаа: "+e.message)}
+  const question=$("newQuestion").value.trim();
+  if(question.length<5){
+    message("Асуулт дор хаяж 5 тэмдэгт байх ёстой.");
+    return;
+  }
+  try{
+    await rpc("admin_add_question",{
+      p_code:roomCode,p_admin_token:adminToken,p_question:question
+    });
+    $("newQuestion").value="";
+    message("Шинэ асуулт нэмэгдлээ! ✨");
+    await loadQuestions();
+  }catch(e){message("Асуулт нэмэхэд алдаа гарлаа: "+e.message)}
 }
 async function deleteQuestion(id){
- if(!confirm("Энэ асуултыг устгах уу?"))return;
- try{
-  await rpc("admin_delete_question",{
-   p_code:roomCode,
-   p_admin_token:adminToken,
-   p_question_id:id
-  });
-  message("Асуулт устгагдлаа.");
-  await loadQuestions();
- }catch(e){message("Устгах боломжгүй: "+e.message)}
+  if(!confirm("Энэ асуултыг устгах уу?"))return;
+  try{
+    await rpc("admin_delete_question",{
+      p_code:roomCode,p_admin_token:adminToken,p_question_id:id
+    });
+    message("Асуулт устгагдлаа.");
+    await loadQuestions();
+  }catch(e){message("Устгах боломжгүй: "+e.message)}
 }
 window.addEventListener("beforeunload",()=>{
- if(realtimeChannel)db.removeChannel(realtimeChannel);
+  if(realtimeChannel)db.removeChannel(realtimeChannel);
 });
 </script>
 </body>
